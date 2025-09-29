@@ -1,0 +1,269 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({duration:700, once:true, easing:'ease-out-cubic'});
+
+    // helpers
+    function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'}) }
+
+    // Particle network animation
+    (function(){
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = innerWidth;
+        let h = canvas.height = innerHeight;
+        const particles = [];
+        const mouse = { x: null, y: null, radius: 150 };
+
+        // resize listener
+        window.addEventListener('resize', () => {
+            w = canvas.width = innerWidth;
+            h = canvas.height = innerHeight;
+        });
+
+        // mouse listener
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        // Particle class
+        class Particle {
+            constructor(x, y, vx, vy, color, size) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.size = size;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // handle canvas borders
+                if (this.x > w || this.x < 0) this.vx = -this.vx;
+                if (this.y > h || this.y < 0) this.vy = -this.vy;
+
+                // mouse interaction
+                let dist = Math.sqrt(Math.pow(this.x - mouse.x, 2) + Math.pow(this.y - mouse.y, 2));
+                if (dist < mouse.radius) {
+                    let dx = this.x - mouse.x;
+                    let dy = this.y - mouse.y;
+                    let forceDirectionX = dx / dist;
+                    let forceDirectionY = dy / dist;
+                    let maxSpeed = 10;
+                    let force = (mouse.radius - dist) / mouse.radius;
+                    let directionX = forceDirectionX * force * maxSpeed;
+                    let directionY = forceDirectionY * force * maxSpeed;
+
+                    this.x += directionX;
+                    this.y += directionY;
+                }
+                this.draw();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 150; i++) {
+                let size = Math.random() * 2 + 1;
+                let x = Math.random() * (w - size * 2) + size;
+                let y = Math.random() * (h - size * 2) + size;
+                let vx = (Math.random() - 0.5) * 0.5;
+                let vy = (Math.random() - 0.5) * 0.5;
+                let color = '#ff5151'; // primary color for particles
+                particles.push(new Particle(x, y, vx, vy, color, size));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    let dist = Math.sqrt(Math.pow(particles[a].x - particles[b].x, 2) + Math.pow(particles[a].y - particles[b].y, 2));
+                    if (dist < 100) {
+                        opacityValue = 1 - (dist / 100);
+                        ctx.strokeStyle = `rgba(255, 81, 81, ${opacityValue})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+            }
+            connect();
+        }
+
+        init();
+        animate();
+    })();
+
+    // Hamburger menu functionality
+    const mobileNav = document.getElementById('mobile-nav');
+    function toggleMobileNav(){
+        mobileNav.classList.toggle('open');
+        document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobileNav(e){
+        if(e && e.target !== mobileNav) return;
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // Tabs filter
+    document.querySelectorAll('.tab').forEach(tab=>{
+        tab.addEventListener('click', ()=>{
+            document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+            tab.classList.add('active');
+            const f = tab.dataset.filter;
+            filterGallery(f);
+        });
+    });
+    function filterGallery(filter){
+        const cards = document.querySelectorAll('#gallery .card');
+        cards.forEach(c=>{
+            if(filter==='all' || c.dataset.type === filter) c.style.display = '';
+            else c.style.display = 'none';
+        });
+    }
+
+    // card tilt effect (mouse)
+    document.querySelectorAll('.card').forEach(card=>{
+        const inner = card.querySelector('.card-inner');
+        card.addEventListener('mousemove', (e)=>{
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const rx = (y - 0.5) * 10; // rotateX
+            const ry = (x - 0.5) * -12; // rotateY
+            inner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(10px)`;
+        });
+        card.addEventListener('mouseleave', ()=> inner.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)');
+    });
+
+    // Modal preview logic
+    const modal = document.getElementById('modal');
+    function openPreview(btn){
+        const card = btn.closest('.card');
+        const title = card.dataset.title;
+        const desc = card.dataset.desc;
+        const img = card.dataset.img;
+        const link = card.dataset.link || '';
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalDesc').textContent = desc;
+        document.getElementById('modalThumb').style.backgroundImage = `url('${img}')`;
+        document.getElementById('modalOrderBtn').onclick = ()=> orderWhatsFromModal(title, link);
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e){
+        if(e.target === modal){
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+    function copyProjectLink(){
+        const link = document.getElementById('modalOrderBtn').dataset.link || window.location.href;
+        navigator.clipboard?.writeText(link).then(()=> alert('تم نسخ الرابط'));
+    }
+
+    // WhatsApp order
+    const PHONE = '20XXXXXXXXXXX'; // <-- غيّر رقمك: كود البلد + رقم (مثلاً 20XXXXXXXXXX)
+    function orderWhats(btn){
+        const card = btn.closest('.card');
+        const title = card.dataset.title || 'مشروع';
+        const text = encodeURIComponent(`مرحبًا شيكا، أريد طلب: ${title}`);
+        window.open(`https://wa.me/${PHONE}?text=${text}`,'_blank');
+    }
+    function orderWhatsFromModal(title, link){
+        const text = encodeURIComponent(`مرحبًا شيكا، أريد طلب: ${title} ${link?(' | رابط: '+link):''}`);
+        window.open(`https://wa.me/${PHONE}?text=${text}`,'_blank');
+    }
+    function openWhats(prefill='مرحبا، أريد طلب مشروع: '){
+        const text = encodeURIComponent(prefill);
+        window.open(`https://wa.me/${PHONE}?text=${text}`,'_blank');
+    }
+
+    // Generate Skills Section
+    const skillsData = [
+        { name: 'Adobe Photoshop', icon: 'photoshop-icon.svg', level: 90 },
+        { name: 'Adobe Illustrator', icon: 'illustrator-icon.svg', level: 85 },
+        { name: 'Figma', icon: 'figma-icon.svg', level: 95 },
+        { name: 'HTML / CSS', icon: 'html-css-icon.svg', level: 80 },
+        { name: 'JavaScript', icon: 'js-icon.svg', level: 70 },
+        { name: 'React (أساسيات)', icon: 'react-icon.svg', level: 50 },
+        { name: 'Responsive Design', icon: 'responsive-icon.svg', level: 88 },
+    ];
+    function generateSkills(){
+        const skillsGrid = document.getElementById('skills-grid');
+        skillsData.forEach(skill => {
+            const skillCard = document.createElement('div');
+            skillCard.className = 'skill-card';
+            skillCard.setAttribute('data-aos', 'fade-up');
+            skillCard.innerHTML = `
+                <div class="skill-icon"><img src="${skill.icon}" alt="${skill.name}"></div>
+                <h4 class="skill-title">${skill.name}</h4>
+                <p class="skill-level">${skill.level}% إتقان</p>
+                <div class="skill-progress-bar">
+                    <div style="width: ${skill.level}%"></div>
+                </div>
+            `;
+            skillsGrid.appendChild(skillCard);
+        });
+    }
+
+    // Generate Testimonials Section
+    const testimonialsData = [
+        { name: 'أحمد محمود', title: 'صاحب شركة تسويق', avatar: 'client-1.jpg', text: 'عمل احترافي جداً، المواعيد مظبوطة والتصميم فاق كل توقعاتي. أنصح بالتعامل معه.' },
+        { name: 'ليلى محمد', title: 'مديرة متجر إلكتروني', avatar: 'client-2.jpg', text: 'كانت تجربة ممتازة. سرعة في التنفيذ وفهم دقيق لمتطلبات المشروع. شكراً جزيلاً.' },
+        { name: 'يوسف علي', title: 'مؤسس ستارت أب', avatar: 'client-3.jpg', text: 'محمد مبدع في شغله. قدر يحول فكرتي لصفحة هبوط جذابة جداً وحققنا نتائج رائعة.' }
+    ];
+    function generateTestimonials(){
+        const testimonialsGrid = document.getElementById('testimonials-grid');
+        testimonialsData.forEach(testimonial => {
+            const testimonialCard = document.createElement('div');
+            testimonialCard.className = 'testimonial-card';
+            testimonialCard.setAttribute('data-aos', 'fade-up');
+            testimonialCard.innerHTML = `
+                <div class="testimonial-text">${testimonial.text}</div>
+                <div class="testimonial-author">
+                    <img src="${testimonial.avatar}" alt="${testimonial.name}">
+                    <div class="testimonial-meta">
+                        <h5>${testimonial.name}</h5>
+                        <p>${testimonial.title}</p>
+                    </div>
+                </div>
+            `;
+            testimonialsGrid.appendChild(testimonialCard);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+        generateSkills();
+        generateTestimonials();
+    });
+
+    // Tiny animation for header nav (hide on scroll down)
+    (function(){
+        let last = 0; const header = document.querySelector('header');
+        window.addEventListener('scroll', ()=>{
+            const y = window.scrollY;
+            if(y > last && y > 80) header.style.transform = 'translateY(-90px)'; else header.style.transform = 'translateY(0)';
+            last = y;
+        });
+    })();
+</script>

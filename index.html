@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mohamed Shika</title>
+    <meta name="description" content="Mohamed Shika is a Graphic Designer and Front-end Developer specializing in Visual Identity Design, Social Media Content, and Responsive Websites." />
+    <meta name="keywords" content="Mohamed Shika, Graphic Designer, Front-end Developer, Portfolio, Visual Identity Design, Website Design, UI UX, Mohamed Abdelkareem" />
+    <link rel="icon" type="image/jpg" href="logo.svg" style="border-radius: 30px;">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+    <style>
+        :root{
+            --primary: #ff5151;      /* accent red */
+            --bg-dark: #222831;      /* main background */
+            --white: #ffffff;
+            --muted: #cfd6db;
+            --glass: rgba(255,255,255,0.05);
+            --glass-border: rgba(255,255,255,0.06);
+            --card-radius: 14px;
+            --tt: cubic-bezier(.2,.9,.3,1);
+        }
+        
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(900px 500px at 10% 10%, rgba(255,81,81,0.04), transparent 6%),
+                         radial-gradient(700px 350px at 90% 85%, rgba(255,81,81,0.02), transparent 6%),
+                         var(--bg-dark);
+            color:var(--white);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.6;
+            overflow-x:hidden;
+            /* LTR Adjustment: Ensure text direction is left-to-right by default */
+            text-align: left;
+        }
+
+        a{color:inherit;text-decoration:none}
+        .container{max-width:1200px;margin:0 auto;padding:0 28px}
+
+        /* Spacing adjustments */
+        section{padding: 80px 0;}
+        .section-title{margin-bottom: 30px;}
+        .hero{min-height: 85vh; padding-top: 50px; padding-bottom: 50px;}
+
+        /* GLASS NAV */
+        header{
+            position:sticky;top:18px;z-index:60;
+            display:flex;justify-content:center;
+            padding:0 20px;
+            pointer-events:auto;
+        }
+        .nav-wrap{
+            width:100%;max-width:1180px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            border-radius:16px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;
+            backdrop-filter: blur(10px);
+            border:1px solid var(--glass-border);box-shadow:0 10px 30px rgba(0,0,0,0.5);
+            animation: fadeInDown 0.8s var(--tt);
+        }
+        @keyframes fadeInDown {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        .brand{display:flex;gap:12px;align-items:center}
+        .brand .logo-img{
+            width: 52px; height: 52px; border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 8px 24px rgba(255,81,81,0.08);
+        }
+        .brand .txt{font-weight:900;color:var(--primary);letter-spacing:0.4px}
+        nav ul{display:flex;gap:22px;align-items:center;list-style:none;margin:0;padding:0}
+        nav a{color:var(--muted);font-weight:700;transition:transform .18s var(--tt),color .18s var(--tt)}
+        nav a:hover{color:var(--white);transform:translateY(-3px)}
+        .actions{display:flex;gap:10px;align-items:center}
+        .btn{
+            background:linear-gradient(90deg,var(--primary),#ff7b7b);color:var(--white);padding:10px 16px;border-radius:999px;border:none;font-weight:800;
+            box-shadow:0 10px 30px rgba(255,81,81,0.08);cursor:pointer;transition:transform .18s var(--tt), box-shadow .18s var(--tt);
+        }
+        .btn.secondary{background:transparent;border:1px solid var(--glass-border);color:var(--muted);padding:8px 14px}
+        .btn:hover{transform:translateY(-3px); box-shadow: 0 15px 40px rgba(255,81,81,0.12);}
+
+        /* Burger Menu */
+        .burger-menu{
+            display:none;font-size:24px;color:var(--muted);cursor:pointer;z-index:100;
+            transition: color 0.3s ease;
+        }
+        .burger-menu:hover{color:var(--white)}
+        .nav-mobile{
+            position:fixed;top:0;left:-100%;height:100%;width:280px; /* Changed 'right' to 'left' for LTR */
+            background:rgba(34, 40, 49, 0.95);backdrop-filter:blur(10px);
+            z-index:90;padding:30px;
+            display:flex;flex-direction:column;gap:20px;
+            transition:left 0.4s var(--tt); /* Changed 'right' to 'left' for LTR */
+            box-shadow: 10px 0 30px rgba(0,0,0,0.4); /* Adjusted shadow for LTR opening */
+        }
+        .nav-mobile.open{left:0} /* Changed 'right' to 'left' for LTR */
+        .nav-mobile ul{flex-direction:column;gap:20px;align-items:flex-start}
+        .nav-mobile a{font-size:20px;color:var(--white);transform:none !important;}
+
+        /* FLOATING LIGHTS (canvas) at z-1 */
+        #particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;}
+        #backdrop-overlay{
+            position: fixed;
+            inset: 0;
+            z-index: 2; /* On top of the canvas */
+            backdrop-filter: blur(10px);
+            background-color: rgba(34, 40, 49, 0.2); /* Semi-transparent dark overlay */
+            pointer-events: none;
+        }
+
+        main{position:relative;z-index:3; padding-top: 1px; }
+
+        /* HERO */
+        .hero{display:grid;align-items:center;position:relative;overflow:visible}
+        .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+        .hero-title{font-size:42px;font-weight:900;color:var(--white);line-height:1.2;margin:0 0 16px}
+        .hero-title .accent{color:var(--primary)}
+        .hero-sub{color:var(--muted);max-width:680px;margin-bottom:24px;font-size:18px}
+        .hero-cta{display:flex;gap:12px;align-items:center;margin-top:20px}
+        .hero-image-wrap{
+            position: relative;
+            width: 100%; height: 420px;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+            border: 1px solid var(--glass-border);
+            display: grid; place-items: center;
+        }
+        
+        .hero-image-wrap img{
+            width: 90%; 
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        .section-title{display:flex;gap:12px;align-items:center;}
+        .section-title h3{margin:0;color:var(--primary);font-weight:900}
+        .section-title .subtitle{color:var(--muted);font-weight:700}
+
+        /* ABOUT ME */
+        .about-grid{
+            display:grid;grid-template-columns:360px 1fr;gap:60px;
+            align-items:center;
+            /* LTR Adjustment: Swap grid columns for image on left and text on right */
+            grid-template-areas: "image text"; 
+        }
+        .about-image-wrap{
+            position:relative;
+            width:100%;
+            height: auto;
+            max-height: 500px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            border:1px solid var(--glass-border);
+            border-radius:16px;
+            box-shadow:0 18px 50px rgba(0,0,0,0.6);
+            display:grid; place-items:center;
+            grid-area: image;
+        }
+        .about-image-wrap img{
+            width:100%;height:100%;object-fit:cover;
+            border-radius:16px;
+        }
+        .about-text{grid-area: text;}
+        .about-text h4{color:var(--primary);font-weight:900;font-size:24px;margin-bottom:12px;}
+        .about-text p{color:var(--muted);line-height:1.8;margin-bottom:16px;}
+
+        /* TESTIMONIALS */
+        .testimonials-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .testimonial-card{
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.25s var(--tt), box-shadow 0.25s var(--tt);
+        }
+        .testimonial-card:hover{
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .testimonial-text{
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 20px;
+            font-size: 15px;
+            position: relative;
+        }
+        .testimonial-text::before{
+            content: "“";
+            font-size: 60px;
+            color: var(--primary);
+            position: absolute;
+            top: -20px; left: -10px; /* Adjusted to left for LTR */
+            right: auto; /* Ensure right is not set */
+            opacity: 0.2;
+            line-height: 1;
+        }
+        .testimonial-author{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-author img{
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+        .testimonial-meta h5{
+            margin: 0;
+            font-weight: 800;
+            color: var(--white);
+        }
+        .testimonial-meta p{
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        /* PORTFOLIO GRID */
+        .tabs{display:flex;gap:10px;margin-bottom:24px}
+        .tab{padding:10px 16px;border-radius:999px;background:transparent;border:1px solid var(--glass-border);color:var(--muted);cursor:pointer;font-weight:700;transition:all .25s var(--tt)}
+        .tab.active{background:linear-gradient(90deg,var(--primary),#ff7b7b);color:var(--white);box-shadow:0 12px 36px rgba(255,81,81,0.08);transform: translateY(-3px);}
+        .tab:hover{transform: translateY(-3px)}
+        .tab:not(.active):hover{background:rgba(255,255,255,0.02); color: var(--white);}
+
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+        .card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            border-radius:12px;padding:0;overflow:hidden;border:1px solid var(--glass-border);
+            box-shadow:0 10px 30px rgba(0,0,0,0.45);
+            transition:transform .35s var(--tt), box-shadow .35s var(--tt);
+            height:360px;display:flex;flex-direction:column;justify-content:space-between;
+            perspective:1000px; /* for tilt */
+        }
+        .card-inner{transform-style:preserve-3d;transition:transform .25s ease}
+        .card:hover{transform:translateY(-10px); box-shadow:0 20px 50px rgba(0,0,0,0.55);}
+        .card-media{height:210px;background-size:cover;background-position:center;transition: transform .4s ease-out;}
+        .card:hover .card-media{transform: scale(1.05);}
+        .card-body{padding:18px}
+        .card-body h4{margin:0 0 8px;color:var(--primary)}
+        .card-body p{margin:0;color:var(--muted);font-size:14px}
+        .card-actions{display:flex;gap:10px;margin-top:12px;align-items:center}
+        .link-btn{padding:8px 12px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+        .primary-btn{background:linear-gradient(90deg,var(--primary),#ff7b7b);color:var(--white);padding:8px 12px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+        
+        /* SKILLS CARD */
+        .skills-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:20px;}
+        .skill-card{
+            padding: 24px; border-radius: 12px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.02);
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center;
+            transition: transform .25s var(--tt), box-shadow .25s var(--tt);
+        }
+        .skill-card:hover{transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.45);}
+        .skill-icon{width: 60px; height: 60px; margin-bottom: 16px;}
+        
+        /* Filter to invert black icon to white (kept for LTR) */
+        .skill-icon img{
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+            filter: invert(1) hue-rotate(180deg); 
+        } 
+
+        .skill-icon i{color: var(--primary);}
+
+        .skill-title{font-weight: 900; color: var(--primary); margin: 0; font-size: 18px;}
+        .skill-level{font-size: 14px; color: var(--muted); margin-top: 4px;}
+        .skill-progress-bar{height: 8px; width: 100%; background: rgba(255,255,255,0.03); border-radius: 999px; margin-top: 16px; overflow: hidden; }
+        .skill-progress-bar > div{height: 100%; background: var(--primary); transition: width 1s ease-in-out;}
+        
+        /* FOOTER */
+        footer{margin-top:50px;padding:30px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid var(--glass-border);text-align:center}
+        .socials{display:flex;gap:12px;justify-content:center;align-items:center; margin-bottom: 12px;}
+        .socials a{
+            display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;
+            background:rgba(255,255,255,0.02);color:var(--muted);transition:transform .25s var(--tt), color .25s var(--tt);
+        }
+        .socials a:hover{transform:translateY(-6px);color:var(--white);box-shadow:0 12px 36px rgba(255,81,81,0.08)}
+        .socials a i{font-size: 18px;}
+
+        /* MODAL */
+        .modal{
+            position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.6);z-index:120;opacity:0;visibility:hidden;transition:all .25s ease;
+        }
+        .modal.open{opacity:1;visibility:visible}
+        .modal-card{
+            width:min(920px,96%);
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:12px;
+            padding:18px;
+            border:1px solid var(--glass-border);
+            box-shadow:0 30px 80px rgba(0,0,0,0.7); 
+            transform: scale(0.95); 
+            transition: transform .3s ease-out;
+            position: relative; /* Needed for close button positioning */
+        }
+        .modal.open .modal-card{transform: scale(1);}
+        .modal-thumb{height:420px;background-size:cover;background-position:center;border-radius:10px}
+
+        /* New Close Button Style */
+        .close-modal-btn{
+            position: absolute;
+            top: 10px;
+            right: 10px; /* Adjusted to 'right' for LTR */
+            left: auto; /* Ensure left is not set */
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--white);
+            font-size: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.2s ease;
+            display: none; /* Hide by default, show on mobile */
+        }
+        .close-modal-btn:hover{background: var(--primary);}
+
+        /* New styles for the modal gallery */
+        .modal-gallery {
+            display: none; /* Hidden by default */
+            width: 100%;
+            max-height: 70vh; /* Adjust as needed */
+            overflow-y: auto; /* Enable vertical scroll */
+            padding: 10px;
+            background-color: #222831; /* Dark background similar to Behance */
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px; /* Space between images */
+            border-radius: 6px;
+        }
+
+        /* Hide the old thumb when gallery is active */
+        .modal-gallery-container.active + .modal-thumb {
+            display: none;
+        }
+        
+        /* Small responsive adjustments */
+        @media (max-width:980px){
+            .hero-grid{grid-template-columns:1fr}
+            .about-grid{grid-template-columns:1fr; gap: 30px; grid-template-areas: "image" "text";} /* Single column stack */
+            .about-image-wrap{height: auto;}
+            .hero-card{order:2}
+            .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+            .skills-grid{grid-template-columns:repeat(auto-fill, minmax(240px, 1fr))}
+            /* Corrected line to fix mobile nav issue */
+            header nav ul, .actions .btn{display:none;}
+            .burger-menu{display:block;}
+        }
+        @media (max-width:768px){
+            .hero-grid{gap: 30px;}
+            .hero-title{font-size: 32px;}
+            .testimonials-grid{grid-template-columns: 1fr;}
+        }
+        @media (max-width:560px){
+            .nav-wrap{padding:8px}
+            .brand .txt{display:none}
+            .hero-title{font-size:26px}
+            .card{height:auto}
+            .card-media{height:180px;}
+            
+            /* Modal adjustments for mobile */
+            .modal-card{width:95%; padding: 12px; margin: 20px 0;}
+            .modal-thumb{height: 250px;}
+            .modal-gallery-container{max-height: 80vh; padding: 5px;}
+            .close-modal-btn{display: block; right: 10px; left: auto; top: 10px;} /* Show close button and position top-right */
+            #modal-details{flex-direction: column; align-items: flex-start; gap: 10px;}
+            #modal-details > div:first-child{width: 100%;}
+            #modal-details > div:last-child{width: 100%; justify-content: space-between;}
+            .hero-image-wrap img{transform: none;}
+        }
+        .glow {text-shadow:0 8px 40px rgba(255,81,81,0.06)}
+        /* Container for the project gallery */
+        .modal-gallery-container {
+            display: none; /* Hidden by default */
+            max-height: 70vh; /* Adjust as needed */
+            overflow-y: auto; /* Enable vertical scroll for long images */
+        }
+
+        .modal-gallery-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px; /* Space between images */
+            border-radius: 6px;
+        }
+
+        /* Modal details container */
+        #modal-details {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<div id="backdrop-overlay"></div>
+
+<div style="position:absolute;left:6%;top:6%;width:240px;height:150px;border-radius:16px;filter:blur(40px);opacity:0.08;background:linear-gradient(90deg,var(--primary),#ff7b7b);z-index:5"></div>
+<div style="position:absolute;right:6%;bottom:8%;width:160px;height:120px;border-radius:16px;filter:blur(34px);opacity:0.06;background:linear-gradient(90deg,#ff9b9b,#ff5151);z-index:5"></div>
+
+<header>
+    <div class="nav-wrap container" role="banner">
+        <div class="brand">
+            <img src="logo.svg" alt="Shika" class="logo-img">
+            <div>
+                <div class="txt">Mohamed Shika</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px">Graphic Designer • Front-end Developer</div>
+            </div>
+        </div>
+
+        <nav role="navigation" aria-label="Main">
+            <ul>
+                <li><a href="#hero" onclick="closeMobileNav()">Home</a></li>
+                <li><a href="#about" onclick="closeMobileNav()">About Me</a></li>
+                <li><a href="#portfolio" onclick="closeMobileNav()">Portfolio</a></li>
+                <li><a href="#skills" onclick="closeMobileNav()">Skills</a></li>
+                <li><a href="#testimonials" onclick="closeMobileNav()">Testimonials</a></li>
+                <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="actions">
+            <button class="btn" onclick="scrollToSection('portfolio')"><i class="fa-solid fa-briefcase"></i>&nbsp; View My Work</button>
+        </div>
+        
+        <i class="fa-solid fa-bars burger-menu" onclick="toggleMobileNav()"></i>
+    </div>
+</header>
+
+<div id="mobile-nav" class="nav-mobile" onclick="closeMobileNav(event)">
+    <i class="fa-solid fa-xmark" style="font-size: 24px; align-self: flex-start; cursor: pointer; color: var(--muted);" onclick="toggleMobileNav()"></i> <nav role="navigation" aria-label="Mobile">
+        <ul>
+            <li><a href="#hero" onclick="closeMobileNav()">Home</a></li>
+            <li><a href="#about" onclick="closeMobileNav()">About Me</a></li>
+            <li><a href="#portfolio" onclick="closeMobileNav()">Portfolio</a></li>
+            <li><a href="#skills" onclick="closeMobileNav()">Skills</a></li>
+            <li><a href="#testimonials" onclick="closeMobileNav()">Testimonials</a></li>
+            <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+        </ul>
+    </nav>
+    <button class="btn" onclick="scrollToSection('portfolio'); closeMobileNav();"><i class="fa-solid fa-briefcase"></i>&nbsp; View My Work</button>
+</div>
+
+<main class="container" role="main">
+    <section class="hero" id="hero" aria-label="Hero">
+        <div class="hero-grid">
+            <div data-aos="fade-up" data-aos-delay="60">
+                <div class="badge" style="margin-bottom: 20px;display:inline-flex;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid var(--glass-border);align-items:center;font-weight:800;color:var(--muted)">Designer & Developer</div>
+
+                <h1 class="hero-title glow">I am <span class="accent" style="color:var(--primary)">Mohamed Shika</span><br> Crafting Interfaces and Designs That Impress Clients</h1>
+                <p class="hero-sub">Specialized in designing visual identities, social media content, and responsive landing pages. I combine aesthetics with performance to achieve results that convince clients and boost conversion.</p>
+
+                <div class="hero-cta">
+                    <button class="btn" onclick="scrollToSection('portfolio')"><i class="fa-solid fa-eye"></i>&nbsp; View Portfolio</button>
+                    <button class="btn secondary" onclick="openWhats('Hello, I would like to request a project: ')"><i class="fa-brands fa-whatsapp"></i>&nbsp; Order via WhatsApp</button>
+                </div>
+
+                <div style="margin-top:24px;display:flex;gap:16px;align-items:center">
+                    <div class="mini" style="display:flex;gap:12px;align-items:center">
+                        <div style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.02);display:grid;place-items:center;font-weight:800;color:var(--primary)">+24</div>
+                        <div>
+                            <div style="font-weight:800; font-size: 15px;">Completed Projects</div>
+                            <div style="font-size:13px;color:var(--muted)">Clients in Egypt and Abroad</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:8px;align-items:center;color:var(--muted)">
+                        <i class="fa-solid fa-check" style="color:var(--primary)"></i>
+                        <div style="font-size:14px; font-weight: 600;">Professional Delivery + Post-Delivery Support</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="hero-image-wrap" data-aos="zoom-in" data-aos-delay="120">
+                <img src="499036929_2005689839959416_2594952119643559191_n.jpg" alt="Graphic Design and User Interface" style="border-radius: 15px;height: 90%;">
+            </aside>
+        </div>
+    </section>
+
+    <section id="about" data-aos="fade-up">
+        <div class="section-title">
+            <h3>About Me</h3>
+            <div style="flex:1"></div>
+            <div class="subtitle">Design, Development, Creativity</div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image-wrap" data-aos="zoom-in">
+                <img src="about.jpg" alt="Mohamed Shika's Picture">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h4>Hello! I'm Mohamed, a Creative in Design and Development</h4>
+                <p>
+                    I am a Graphic Designer and Front-end Developer with over 3 years of experience. My passion is transforming ideas into attractive visual designs and developing them into fast, responsive websites.
+                </p>
+                <p>
+                    I believe that good design is not limited to aesthetics; it must also be functional and solve the client's problem. I always focus on thoroughly understanding project needs to deliver creative solutions that exceed expectations.
+                </p>
+                <p>
+                    In my work, I combine my expertise in designing visual identities, social media posts, and interfaces with my technical skills in HTML, CSS, and JavaScript to deliver a complete final product.
+                </p>
+                <button class="btn secondary" onclick="scrollToSection('contact')">Contact Me</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="testimonials" data-aos="fade-up">
+        <div class="section-title">
+            <h3>Client Testimonials</h3>
+            <div style="flex:1"></div>
+            <div class="subtitle">What clients said about my services?</div>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid">
+            </div>
+    </section>
+
+    <section id="portfolio" data-aos="fade-up">
+        <div class="section-title">
+            <h3>Portfolio</h3>
+            <div style="flex:1"></div>
+            <div class="subtitle">Graphic — Front-end</div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Portfolio filters">
+            <button class="tab active" data-filter="all">All</button>
+            <button class="tab" data-filter="graphic">Graphic</button>
+            <button class="tab" data-filter="frontend">Front-end</button>
+        </div>
+
+        <div class="grid" id="gallery">
+            <article class="card" data-type="graphic" data-title="Media Post" data-desc="Full identity package (logo, posters, social template)" data-img="العميل.jpg" data-link="">
+                <div class="card-inner">
+                    <div class="card-media" style="background-image:url('العميل.jpg')"></div>
+                    <div class="card-body">
+                        <h4>Media Post</h4>
+                        <p>A complete identity package showcasing the product elegantly.</p>
+                        <div class="card-actions">
+                            <button class="link-btn" onclick="openPreview(this)">Preview</button>
+                            <button class="primary-btn" onclick="orderWhats(this)">Order on WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-type="frontend" data-title="Online Course Landing Page" data-desc="Fast-loading landing page with high CTA and conversion" data-img="frontend1.jpg" data-link="https://example.com">
+                <div class="card-inner">
+                    <div class="card-media" style="background-image:url('frontend1.jpg')"></div>
+                    <div class="card-body">
+                        <h4>Online Course Landing Page</h4>
+                        <p>Responsive landing page designed for high Conversion.</p>
+                        <div class="card-actions">
+                            <button class="link-btn" onclick="openPreview(this)">Preview</button>
+                            <button class="primary-btn" onclick="orderWhats(this)">Order on WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills" data-aos="fade-up">
+        <div class="section-title">
+            <h3>Skills & Tools</h3>
+            <div style="flex:1"></div>
+            <div class="subtitle">Specialties and Tools I Work With</div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+            </div>
+    </section>
+
+    <footer id="contact" data-aos="fade-up">
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+            <div style="font-weight:800">Contact Me</div>
+            <div class="socials" role="list">
+                <a href="mailto:shikabussiness@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://www.instagram.com/shika.gfx?igsh=MTNpdW5wZG14b3NxZA==" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/mohamed.abdelkarim.756859" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" title="WhatsApp" onclick="openWhats('Hello, I want to discuss a project with you')"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <div style="color:var(--muted)">© 2025 Mohamed Abdelkareem - Masar</div>
+        </div>
+    </footer>
+</main>
+
+<div id="modal" class="modal" onclick="closeModal(event)" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Project Preview">
+        <button class="close-modal-btn" aria-label="Close Preview" onclick="closeModalDirect()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="modal-gallery-container" class="modal-gallery-container"></div>
+        
+        <div id="modalThumb" class="modal-thumb"></div>
+
+        <div id="modal-details" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div>
+                <h3 id="modalTitle" style="margin:0">Project Title</h3>
+                <p id="modalDesc" style="margin:6px 0;color:var(--muted)">Brief description.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button class="btn secondary" onclick="openProjectLink()">Preview</button>
+                <button class="btn" id="modalOrderBtn">Order Project</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({duration:700, once:true, easing:'ease-out-cubic'});
+
+    // Helpers
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Particle network animation (No translation needed)
+    (function() {
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = innerWidth;
+        let h = canvas.height = innerHeight;
+        const particles = [];
+        const mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = innerWidth;
+            h = canvas.height = innerHeight;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        class Particle {
+            constructor(x, y, vx, vy, color, size) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.size = size;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x > w || this.x < 0) this.vx = -this.vx;
+                if (this.y > h || this.y < 0) this.vy = -this.vy;
+
+                let dist = Math.sqrt(Math.pow(this.x - mouse.x, 2) + Math.pow(this.y - mouse.y, 2));
+                if (dist < mouse.radius) {
+                    let dx = this.x - mouse.x;
+                    let dy = this.y - mouse.y;
+                    let forceDirectionX = dx / dist;
+                    let forceDirectionY = dy / dist;
+                    let maxSpeed = 10;
+                    let force = (mouse.radius - dist) / mouse.radius;
+                    let directionX = forceDirectionX * force * maxSpeed;
+                    let directionY = forceDirectionY * force * maxSpeed;
+
+                    this.x += directionX;
+                    this.y += directionY;
+                }
+                this.draw();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 150; i++) {
+                let size = Math.random() * 2 + 1;
+                let x = Math.random() * (w - size * 2) + size;
+                let y = Math.random() * (h - size * 2) + size;
+                let vx = (Math.random() - 0.5) * 0.5;
+                let vy = (Math.random() - 0.5) * 0.5;
+                let color = '#ff5151';
+                particles.push(new Particle(x, y, vx, vy, color, size));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    let dist = Math.sqrt(Math.pow(particles[a].x - particles[b].x, 2) + Math.pow(particles[a].y - particles[b].y, 2));
+                    if (dist < 100) {
+                        opacityValue = 1 - (dist / 100);
+                        ctx.strokeStyle = `rgba(255, 81, 81, ${opacityValue})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+            }
+            connect();
+        }
+
+        init();
+        animate();
+    })();
+
+    // Dynamic Data Arrays - Skills
+    const skills = [
+        // Graphic Design Skills
+        { name: 'Logo Design', level: '95%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobeillustrator.svg', category: 'graphic' },
+        { name: 'Social Media Design', level: '90%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg', category: 'graphic' },
+        { name: 'Branding & Visual Identity', level: '95%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/brandfolder.svg', category: 'graphic' },
+        { name: 'Layout Design (Print)', level: '85%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobeindesign.svg', category: 'graphic' },
+        { name: 'UI Design', level: '80%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/figma.svg', category: 'graphic' },
+        { name: 'Photo Editing & Retouching', level: '92%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobephotoshop.svg', category: 'graphic' },
+        
+        // Web Skills
+        { name: 'HTML5', level: '98%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/html5.svg', category: 'web' },
+        { name: 'CSS3', level: '92%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/css3.svg', category: 'web' },
+        { name: 'JavaScript', level: '85%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/javascript.svg', category: 'web' },
+        { name: 'Responsive Design', level: '96%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/netlify.svg', category: 'web' }, 
+        { name: 'Website Layout Design', level: '90%', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/webflow.svg', category: 'web' }, 
+        
+        // Soft Skills (Font Awesome icons)
+        { name: 'Creativity & Idea Generation', level: '100%', icon: 'fa-lightbulb', category: 'soft', type: 'fa' },
+        { name: 'Time Management', level: '100%', icon: 'fa-clock', category: 'soft', type: 'fa' },
+        { name: 'Communication with Clients', level: '100%', icon: 'fa-handshake', category: 'soft', type: 'fa' },
+        { name: 'Problem Solving', level: '100%', icon: 'fa-check-circle', category: 'soft', type: 'fa' },
+    ];
+    
+    // Dynamic Data Arrays - Tools
+    const tools = [
+        // Design Tools
+        { name: 'Adobe Photoshop', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobephotoshop.svg', category: 'design' },
+        { name: 'Adobe Illustrator', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobeillustrator.svg', category: 'design' },
+        { name: 'Figma', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/figma.svg', category: 'design' },
+        { name: 'Photopea', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/photopea.svg', category: 'design' },
+
+        // Development Tools
+        { name: 'Visual Studio Code', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/visualstudiocode.svg', category: 'dev' },
+        { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg', category: 'dev' },
+        { name: 'Browser DevTools', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googlechrome.svg', category: 'dev' },
+        
+        // Other Tools
+        { name: 'Notion', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/notion.svg', category: 'other' },
+        { name: 'Google Workspace', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/google.svg', category: 'other' },
+    ];
+
+    const testimonials = [
+        {
+            text: "It is an honor for me, Ayman Moamen Faqir – the General Coordinator of the Pioneers of Youth Development and Development Entity in Assiut – to submit this letter of recommendation for Mr. Mohamed Abdelkareem, who served as the Media Officer for the entity during his tenure with us. Mr. Mohamed Abdelkareem demonstrated high efficiency in managing and developing the media aspect of the entity during his responsibility period, executing his duties with professionalism and commitment, and leaving a clear mark in documenting our activities and promoting our mission inside and outside the university. He also distinguished himself with a spirit of initiative, the ability to work within a team, and fruitful cooperation with all committees. I confidently recommend him for any future responsibility in the fields of media, public relations, or related areas, due to his experience, skill, and discipline. With sincere appreciation and respect, General Coordinator of the Pioneers of Youth Development and Development Entity, Ayman Moamen Faqir",
+            author: "Ayman Moamen Faqir",
+            role: "Coordinator of the Pioneers of Youth Development and Development Entity in Assiut",
+            img: "cus1.jpg"
+        },
+        {
+            text: "Honestly, your graphic work is truly exceptional. You have a great creative sense for color selection and coordination, and your designs are eye-catching. You might want to pay a bit more attention to the typography and the small details that make a difference in professionalism, but overall, my evaluation of you is high, and your work deserves appreciation.",
+            author: "Abdel Monem Ashraf",
+            role: "Leader of the Software Technical Committee in Fathak Team",
+            img: "cus2.jpg"
+        },
+        // {
+        //     text: "Dealing with Mohamed was smooth and enjoyable. He truly understands the client's needs and translates them into a reality that is more beautiful than expected. Thank you very much!",
+        //     author: "Youssef Khaled",
+        //     role: "Startup Founder",
+        //     img: "https://via.placeholder.com/150/222831"
+        // }
+    ];
+
+    const projects = [
+        {
+            type: "graphic",
+            title: "Code & Design Sparks",
+            // Shortened Description 
+            desc: "A simple site to order local products with quick WhatsApp confirmation.",
+            images: [ "cover1.png", "g1d1.jpg", "g1d2.jpg", "g1d3.jpg", "g1d4.jpg", "g1d5.jpg", "g1d6.jpg", "g1d7.jpg", "g1d8.jpg", "g1d9.jpg"],
+            link: "google.com"
+        },
+        {
+            type: "frontend",
+            title: "OrderEase",
+            // Shortened Description 
+            desc: "A simple site to order local products with quick WhatsApp confirmation.",
+            img: "cover2.png",
+            link: "https://hd-store-uv3i9.sevalla.page/"
+        },
+        {
+            type: "graphic",
+            title: "Your Promise, Your Power",
+            // Shortened Description 
+            desc: "An awareness campaign targeting youth. It aims to promote responsibility and correct life choices.",
+            images: [ "cover3.png", "g2d1.png", "g2d2.png", "g2d3.png" , "g2d4.png", "g2d5.png", "g2d6.png", "g2d7.png", "g2d8.png"],
+            link: "https://behance.net/your-project-link"
+        },
+        {
+            type: "frontend",
+            title: "EduLaunch",
+            // Shortened Description 
+            desc: "An early prototype for an online course site, showing UI and content browsing.",
+            img: "cover6.png",
+            link: "https://testfzk-eavgp.sevalla.page/"
+        },
+         {
+            type: "graphic",
+            title: "MedCare Designs",
+            // Shortened Description 
+            desc: "Three modern promo designs for clinics, using calm colors for trust and professionalism.",
+            images: [ "cover4.png", "g3d1.png", "g3d2.png", "g3d3.png" ],
+            link: "https://behance.net/your-project-link"
+        },
+         {
+            type: "graphic",
+            title: "LearnDeals",
+            // Shortened Description 
+            desc: "Attractive promotional designs for educational course offers. The visual style is engaging and modern.",
+            images: [ "cover5.png", "g4d1.jpg", "g4d2.jpg", "g4d3.jpg" , "g4d4.jpg", "g4d5.jpg", "g4d6.jpg"],
+            link: "https://behance.net/your-project-link"
+        },
+         {
+            type: "graphic",
+            title: "Brand Identity Logo",
+            // Shortened Description 
+            desc: "A logo created within a full visual identity, reflecting the brand and ensuring consistency.",
+            images: [ "Artboard 7.jpg", "Artboard 3.jpg", "Artboard 6.jpg"],
+            link: "https://behance.net/your-project-link"
+        },
+    ];
+
+    // Functions to render sections from data arrays
+    function renderSkills() {
+        const skillsGrid = document.getElementById('skills-grid');
+        skillsGrid.innerHTML = '';
+
+        // Group skills by category
+        const categorizedSkills = skills.reduce((acc, skill) => {
+            if (!acc[skill.category]) acc[skill.category] = [];
+            acc[skill.category].push(skill);
+            return acc;
+        }, {});
+
+        const categoryTitles = {
+            'graphic': 'Graphic Design Skills',
+            'web': 'Web Development Skills',
+            'soft': 'Soft Skills',
+        };
+
+        for (const category in categorizedSkills) {
+            // Add a title for the category
+            const categoryTitle = `<h4 style="grid-column: 1 / -1; margin-top: 20px; margin-bottom: 10px; color: var(--muted); font-weight: 700; font-size: 1.1em; text-align: left;">${categoryTitles[category]}</h4>`; // Align left for LTR
+            skillsGrid.innerHTML += categoryTitle;
+
+            categorizedSkills[category].forEach(skill => {
+                let iconHtml;
+                if(skill.type === 'fa'){
+                    // Use Font Awesome icon for soft skills
+                    iconHtml = `<i class="fa-solid ${skill.icon}" style="font-size: 30px; color: var(--primary);"></i>`;
+                } else {
+                    // Use Simple Icons SVG
+                    iconHtml = `<img src="${skill.icon}" alt="${skill.name} icon">`;
+                }
+                
+                const skillCard = `
+                    <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="skill-icon">${iconHtml}</div>
+                        <div class="skill-title">${skill.name}</div>
+                        ${category === 'soft' ? '' : `<div class="skill-level">${skill.level}</div><div class="skill-progress-bar"><div style="width:${skill.level};"></div></div>`}
+                    </div>
+                `;
+                skillsGrid.innerHTML += skillCard;
+            });
+        }
+    }
+
+    function renderTools() {
+        const skillsGrid = document.getElementById('skills-grid'); 
+        
+        const toolsTitle = `
+            <div class="section-title" style="grid-column: 1 / -1; margin-top: 50px;">
+                <h3 style="margin-bottom: 0;">Tools</h3>
+            </div>
+        `;
+        skillsGrid.innerHTML += toolsTitle;
+
+        // Group tools by category
+        const categorizedTools = tools.reduce((acc, tool) => {
+            if (!acc[tool.category]) acc[tool.category] = [];
+            acc[tool.category].push(tool);
+            return acc;
+        }, {});
+
+        const categoryTitles = {
+            'design': 'Design Tools',
+            'dev': 'Development Tools',
+            'other': 'Other Tools',
+        };
+
+        for (const category in categorizedTools) {
+            const categoryTitle = `<h4 style="grid-column: 1 / -1; margin-top: 20px; margin-bottom: 10px; color: var(--muted); font-weight: 700; font-size: 1.1em; text-align: left;">${categoryTitles[category]}</h4>`; // Align left for LTR
+            skillsGrid.innerHTML += categoryTitle;
+
+            categorizedTools[category].forEach(tool => {
+                const toolCard = `
+                    <div class="skill-card" data-aos="fade-up" data-aos-delay="100" style="padding: 16px;">
+                        <div class="skill-icon"><img src="${tool.icon}" alt="${tool.name} icon"></div>
+                        <div class="skill-title" style="font-size: 16px;">${tool.name}</div>
+                    </div>
+                `;
+                skillsGrid.innerHTML += toolCard;
+            });
+        }
+    }
+
+    function renderTestimonials() {
+        const testimonialsGrid = document.getElementById('testimonials-grid');
+        testimonialsGrid.innerHTML = '';
+        testimonials.forEach(testimonial => {
+            const testimonialCard = `
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-text">${testimonial.text}</p>
+                    <div class="testimonial-author">
+                        <img src="${testimonial.img}" alt="${testimonial.author}">
+                        <div class="testimonial-meta">
+                            <h5>${testimonial.author}</h5>
+                            <p>${testimonial.role}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            testimonialsGrid.innerHTML += testimonialCard;
+        });
+    }
+
+    function renderProjects(filter = 'all') {
+        const gallery = document.getElementById('gallery');
+        gallery.innerHTML = '';
+        projects.forEach(project => {
+            if (filter === 'all' || project.type === filter) {
+                // Determine the thumbnail image based on project type
+                const thumbImg = project.type === 'graphic' ? project.images[0] : project.img;
+                
+                const projectCard = `
+                    <article class="card" data-type="${project.type}" data-title="${project.title}" data-desc="${project.desc}" data-thumb="${thumbImg}" data-link="${project.link}" data-images='${JSON.stringify(project.images || [])}' data-aos="fade-up" data-aos-delay="150">
+                        <div class="card-inner">
+                            <div class="card-media" style="background-image:url('${thumbImg}')"></div>
+                            <div class="card-body">
+                                <h4>${project.title}</h4>
+                                <p>${project.desc}</p>
+                                <div class="card-actions">
+                                    <button class="link-btn" onclick="openPreview(this)">Preview</button>
+                                    <button class="primary-btn" onclick="orderWhats(this)">Order on WhatsApp</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                gallery.innerHTML += projectCard;
+            }
+        });
+        initCardTilt();
+    }
+
+    function initCardTilt() {
+        document.querySelectorAll('.card').forEach(card => {
+            const inner = card.querySelector('.card-inner');
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const tiltX = (y / rect.height - 0.5) * -10;
+                const tiltY = (x / rect.width - 0.5) * 10;
+                inner.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                inner.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    }
+
+    // Hamburger menu functionality
+    const mobileNav = document.getElementById('mobile-nav');
+    function toggleMobileNav(){
+        mobileNav.classList.toggle('open');
+        document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobileNav(e){
+        if(e && e.target !== mobileNav) return;
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // Tabs filter
+    document.querySelectorAll('.tab').forEach(tab=>{
+        tab.addEventListener('click', ()=>{
+            document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+            tab.classList.add('active');
+            const f = tab.dataset.filter;
+            renderProjects(f);
+        });
+    });
+
+    // Modal preview logic
+    const modal = document.getElementById('modal');
+    const modalThumb = document.getElementById('modalThumb');
+    const modalGallery = document.getElementById('modal-gallery-container');
+    const modalDetails = document.getElementById('modal-details');
+
+    function openPreview(btn){
+        const card = btn.closest('.card');
+        const type = card.dataset.type;
+        const title = card.dataset.title;
+        const desc = card.dataset.desc;
+        const link = card.dataset.link || '';
+        
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalDesc').textContent = desc;
+        document.getElementById('modalOrderBtn').onclick = ()=> orderWhatsFromModal(title, link);
+
+        // **FIX:** Set the link data attribute on the preview button
+        document.getElementById('modalOrderBtn').dataset.link = link;
+        
+        // Hide/Show elements based on project type
+        if (type === 'graphic') {
+            const images = JSON.parse(card.dataset.images);
+            modalThumb.style.display = 'none';
+            modalGallery.style.display = 'block';
+            modalGallery.innerHTML = ''; // Clear previous images
+            images.forEach(imgUrl => {
+                const imgElement = document.createElement('img');
+                imgElement.src = imgUrl;
+                imgElement.alt = title;
+                modalGallery.appendChild(imgElement);
+            });
+            modalDetails.style.display = 'flex';
+        } else { // For 'frontend' projects
+            modalThumb.style.display = 'block';
+            modalGallery.style.display = 'none';
+            const img = card.dataset.thumb;
+            modalThumb.style.backgroundImage = `url('${img}')`;
+            modalDetails.style.display = 'flex';
+        }
+        
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Updated function to close when clicking outside (on backdrop)
+    function closeModal(e){
+        if(e.target === modal){
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+    
+    // New function for direct close (used by the new close button)
+    function closeModalDirect(){
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    
+    // Updated function for the "Preview" button
+    function openProjectLink(){
+        const link = document.getElementById('modalOrderBtn').dataset.link || '';
+        if (link && link !== 'https://behance.net/your-project-link') { // Added check to ignore placeholder link
+            window.open(link, '_blank');
+        } else {
+            alert('No preview link available.');
+        }
+    }
+
+    // WhatsApp order
+    const PHONE = '201015246852'; // <-- Change your number: Country code + number (e.g., 201012345678)
+    function orderWhats(btn){
+        const card = btn.closest('.card');
+        const title = card.dataset.title || 'Project';
+        const text = encodeURIComponent(`Hello Shika, I want to order: ${title}`);
+        window.open(`https://wa.me/${PHONE}?text=${text}`,'_blank');
+    }
+    function orderWhatsFromModal(title, link){
+        const text = encodeURIComponent(`Hello Shika, I want to order: ${title} ${link?(' | Link: '+link):''}`);
+        window.open(`https://wa.me/${PHONE}?text=${text}`,'_blank');
+    }
+    function openWhats(prefill='Hello, I want to order a project: '){
+        const text = encodeURIComponent(prefill);
+        window.open(`https://wa.me/${PHONE}?text=${text}`,'_blank');
+    }
+
+    // Tiny animation for header nav (hide on scroll down)
+    (function(){
+        let last = 0; const header = document.querySelector('header');
+        window.addEventListener('scroll', ()=>{
+            const y = window.scrollY;
+            if(y > last && y > 80) header.style.transform = 'translateY(-90px)'; else header.style.transform = 'translateY(0)';
+            last = y;
+        });
+    })();
+
+    // Initial render on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        renderSkills();
+        renderTools();
+        renderTestimonials();
+        renderProjects();
+    });
+</script>
+</body>
+</html>
